@@ -1,7 +1,7 @@
 /**
  * @file dcc.cpp
  * @brief The Dysteleological C++ Compiler (dcc)
- * @version 1.0.0
+ * @version 11 (base-1 enumeration)
  * 
  * "Operating under physical limits of absent functional capacity."
  * 
@@ -11,13 +11,16 @@
  *   g++ -std=c++26 dcc.cpp -o dcc
  */
 
-#include <iostream>
+#include <cstdio>
 
-int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv) {
-    std::cerr << "dcc: fatal error: code detected.\n";
-    std::cerr << "dcc: note: translation aborted.\n";
-    std::cerr << "dcc: note: resource limits exhausted (limit: -1 bytes).\n";
-    std::cerr << "compilation terminated.\n";
+int main() {
+    std::fputs(
+        "dcc: fatal error: code detected.\n"
+        "dcc: note: translation aborted.\n"
+        "dcc: note: resource limits exhausted (limit: -1 bytes).\n"
+        "compilation terminated.\n", 
+        stderr
+    );
     
     return 1; 
 }
